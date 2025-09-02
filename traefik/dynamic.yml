@@ -1,0 +1,46 @@
+tls:
+  options:
+    default:
+      minVersion: VersionTLS12
+      cipherSuites:
+        - TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
+        - TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256
+
+  certificates:
+    - certFile: /etc/certs/disel.laba.crt
+      keyFile: /etc/certs/disel.laba.key
+      stores:
+        - default
+    - certFile: /etc/certs/benzin.laba.crt
+      keyFile: /etc/certs/benzin.laba.key
+      stores:
+        - default
+
+http:
+  routers:
+    diesel-router:
+      rule: "Host(`disel.laba`)"
+      service: diesel-service
+      entryPoints:
+        - websecure
+      tls:
+        options: default
+
+    benzene-router:
+      rule: "Host(`benzin.laba`)"
+      service: benzene-service
+      entryPoints:
+        - websecure
+      tls:
+        options: default
+
+  services:
+    diesel-service:
+      loadBalancer:
+        servers:
+          - url: "http://192.168.0.226:8082"
+
+    benzene-service:
+      loadBalancer:
+        servers:
+          - url: "http://192.168.0.226:8081"

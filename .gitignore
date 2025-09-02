@@ -1,0 +1,25 @@
+# SSL сертификаты и ключи
+ssl/*.crt
+ssl/*.key
+ssl/*.pem
+ssl/*.csr
+
+# Исключения (если нужно сохранить какие-то файлы в ssl директории)
+# !ssl/example-keep-this-file.txt
+
+# Traefik SSL директория (на всякий случай)
+traefik/ssl/
+
+# Файлы операционной системы
+.DS_Store
+Thumbs.db
+
+# Логи
+*.log
+
+# Временные файлы
+*.tmp
+*.temp
+
+# Docker-related
+.dockerignore
